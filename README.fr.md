@@ -1,7 +1,5 @@
 [English](README.md) · [简体中文](README.zh-CN.md) · [Русский](README.ru.md) · **Français**
 
-<p align="center"><img src="assets/ez2r-mark.svg" width="88" height="88" alt="EZ2R"></p>
-
 <h1 align="center">EZ2R · Easy to Read</h1>
 <p align="center">Lisez articles, manuels et autres documents dans la langue qui vous est la plus familière.</p>
 <p align="center">
