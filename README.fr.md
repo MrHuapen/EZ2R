@@ -18,7 +18,7 @@ Joignez l’article à une conversation Codex et indiquez la langue souhaitée.
 $ez2r Traduis cet article en français.
 ```
 
-![Dans la bande dessinée, une personne joint un article et demande une version chinoise. L’assistant lui renvoie le PDF traduit.](assets/ez2r-chat.png)
+![Dans la même conversation, une personne joint un article et demande une version chinoise. L’assistant lui renvoie le PDF traduit.](assets/ez2r-chat.png)
 
 ## Installer dans Codex
 

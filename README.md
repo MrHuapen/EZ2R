@@ -18,7 +18,7 @@ Attach the original paper in Codex and ask for the language you want.
 $ez2r Translate this paper into English.
 ```
 
-![In the comic, a reader attaches a paper and asks for a Chinese edition. The assistant replies with the translated PDF.](assets/ez2r-chat.png)
+![In one chat, the reader attaches the original paper and asks for a Chinese edition. The assistant replies with the translated PDF.](assets/ez2r-chat.png)
 
 ## Install in Codex
 
