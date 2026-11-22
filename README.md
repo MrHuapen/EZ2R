@@ -1,51 +1,47 @@
-# EZ2R
+**English** · [简体中文](README.zh-CN.md) · [Русский](README.ru.md) · [Français](README.fr.md)
 
-Translate a whole paper and keep it readable as a paper. EZ2R is a multilingual Codex skill for readers who need to follow a derivation, compare values in a table, or trace a citation in another language.
+<p align="center"><img src="assets/ez2r-mark.svg" width="88" height="88" alt="EZ2R"></p>
 
-[Install in Codex](#install-in-codex) · [中文使用说明](#中文使用说明)
+<h1 align="center">EZ2R · Easy to Read</h1>
+<p align="center">Read papers, manuals, and other documents in the language you’re most comfortable with.</p>
+<p align="center">
+  <a href="ez2r/SKILL.md"><img alt="Codex Skill" src="https://img.shields.io/badge/Codex-Skill-103f39?style=flat-square"></a>
+  <img alt="Multilingual" src="https://img.shields.io/badge/EZ2R-Multilingual-39735c?style=flat-square">
+  <a href="LICENSE"><img alt="MIT" src="https://img.shields.io/badge/License-MIT-f8ae76?style=flat-square"></a>
+</p>
 
-## One paper in four languages
+## Try it with a paper
 
-Start with the title, then look at the footnotes. Across all four pages, the title and prose change language while the authors, affiliations, and email addresses stay recognizable. Each translation of this 11-page paper also runs to 11 pages.
+Attach the original paper in Codex and ask for the language you want.
 
-[![Complete first pages of Attention Is All You Need. Top row: English original and Simplified Chinese. Bottom row: Russian and French.](assets/ez2r-four-languages.png)](assets/ez2r-four-languages.png)
+```text
+$ez2r Translate this paper into English.
+```
 
-*Click the image to inspect the complete pages at full resolution. Paper by Ashish Vaswani and coauthors, NIPS 2017. Translated editions prepared with EZ2R.* [Original paper](https://papers.nips.cc/paper/7181-attention-is-all-you-need)
+![In the comic, a reader attaches a paper and asks for a Chinese edition. The assistant replies with the translated PDF.](assets/ez2r-chat.png)
 
 ## Install in Codex
 
-Paste this request into Codex:
+Paste this into a Codex chat:
 
 ```text
 $skill-installer Install the ez2r skill from https://github.com/MrHuapen/EZ2R/tree/main/ez2r
 ```
 
-Then attach a paper or give Codex its local path and ask:
+## One paper, four languages
 
-```text
-$ez2r Translate the attached paper into French. Save the translated PDF beside the original.
-```
+These are the complete first pages of *Attention Is All You Need* by Vaswani and colleagues (NIPS 2017). English and Simplified Chinese are on top, Russian and French below. All four editions run to 11 pages. Open the image to compare the author block, introduction, and footnotes. [Original paper](https://papers.nips.cc/paper/7181-attention-is-all-you-need)
 
-Name your target language when it matters. If you leave it out, EZ2R uses the language of your request. You can specify a regional or script variant, such as Brazilian Portuguese or Traditional Chinese.
+[![Complete first pages in English, Simplified Chinese, Russian, and French](assets/ez2r-four-languages.png)](assets/ez2r-four-languages.png)
 
-## What happens to the document?
+## What stays familiar
 
-| Part of the document | How EZ2R handles it |
-| --- | --- |
-| Body text and footnotes | Translates whole paragraphs, including notes, captions, and substantive appendices. Text reflows to suit the target language. |
-| Equations and tables | Preserves mathematical notation, units, numbering, and numerical values. Translates table headings and prose cells. |
-| Figures | Retains the artwork and its internal labels by default. Translates the caption and surrounding explanation. |
-| Names and references | Keeps author and institution names in their original form, along with citation numbers and formal identifiers. |
-| Page layout | Uses the original page size and count as the PDF target. Checks rendered pages for clipping, collisions, font coverage, and reading order. |
+EZ2R translates paragraphs, captions, notes, and appendices. Equations keep their symbols and numbering, and table values stay paired with their translated headings. Author names and affiliations keep their original spelling. By default, the labels inside figures stay as published.
 
-The conversation model translates the prose. The host supplies file access, fonts, and format-specific tools. EZ2R also includes Python helpers for inspecting PDF structure, rendering pages, comparing an output against its source, and planning filenames. [Skill instructions](ez2r/SKILL.md) · [PDF helpers](ez2r/scripts)
+For PDFs, EZ2R aims to preserve page size and count and checks the rendered pages for readability. For editable documents, it keeps the original format when the available tools support it. If you leave out the target language, EZ2R uses the language of your request.
 
-## 中文使用说明
+[Skill instructions](ez2r/SKILL.md) · [Format guide](ez2r/references/language-and-formats.md)
 
-在 Codex 中按上面的方式安装，附上论文后可以直接这样说：
+## License
 
-```text
-$ez2r 把这篇论文翻译成简体中文，保留作者姓名和机构原名，把译文 PDF 保存到原文件旁边。
-```
-
-也可以把目标语言换成俄语、法语或其他语言。上方四宫格取自四份 PDF 的完整首页，可以放大对照标题、摘要、引言和作者脚注。处理 Word、幻灯片等可编辑文件时，EZ2R 会根据当前环境可用的工具尽量保留原格式。[语言与文件格式说明](ez2r/references/language-and-formats.md)
+The original EZ2R skill, scripts, and accompanying documentation are available under the [MIT License](LICENSE). The example paper and its content remain subject to their own terms.
