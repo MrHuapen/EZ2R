@@ -50,16 +50,18 @@ No fixed list of languages is required. Actual support depends on reading the so
 - For Chinese, Japanese and Korean, respect script-specific punctuation and line-breaking. Do not confuse Simplified/Traditional variants. For Latin/Cyrillic/Greek text, verify accents, ligatures and font variants.
 - Choose a natural typographic equivalent for source emphasis. Preserve actual bold/italic semantics where the target script supports them; do not silently replace italic with another unrelated font. Explain a concrete renderer/font limitation if emphasis cannot be represented faithfully.
 
-## Names and language labels
+## Titles and filenames
 
-Preserve the title in its source language for both basenames. Translate the title inside the document with the rest of the prose. Examples of target labels include `中文版`, `繁體中文版`, `English version`, `日本語版`, `한국어판`, `version française`, `deutsche Fassung`, `نسخة عربية`. These are examples, not a language whitelist; use a natural label for another target and include a requested locale when needed.
+Apply the [title and filename rules in SKILL.md](../SKILL.md#document-titles-and-filenames). The title shown inside the translation is in the target language. The default translated filename combines the verified title in its source language with one target-language version label.
 
-An English-source title does not require English output. A Japanese-source title does not need to be converted into English for the filename. When several targets are requested, produce one complete file per target with distinct labels. This language choice does not rename or retranslate earlier unrelated deliveries.
+For example, a Zotero attachment named `ABC123.pdf` contains the paper *Large Foundation Models for Power Systems*. Keep the attachment name `ABC123.pdf`. For a Simplified Chinese translation, the title on the translated page can be *面向电力系统的大型基础模型*, and the default filename of the separate copy is `Large Foundation Models for Power Systems（中文版）.pdf`.
 
-The optional naming helper uses the title and version label that have already been established:
+For several target languages, save one complete copy per language with a distinct label, such as `（中文版）`, `（繁體中文版）`, `（version française）` or `（نسخة عربية）`. Use the requested filename when the user supplies one.
+
+The optional naming helper uses the verified title and the selected label. Pass `--keep-source-name` for an attachment or any other source that must stay at its existing path:
 
 ```text
-python <skill>/scripts/document_names.py <source.pdf> --title "<verified original-language title>" --version-label "English version"
+python <skill>/scripts/document_names.py <source.pdf> --title "Large Foundation Models for Power Systems" --version-label "中文版" --keep-source-name
 ```
 
-It reports proposed paths and collisions without changing files. Set `--output-extension .docx` only when that output format has actually been chosen. Its only language-specific input is the version label; it does not use a fixed language list or infer the target from a filename.
+The helper reports proposed paths and collisions. Set `--output-extension .docx` only when that output format has been chosen.

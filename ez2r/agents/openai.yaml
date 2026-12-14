@@ -1,4 +1,4 @@
 interface:
   display_name: "EZ2R"
   short_description: "Translate documents into your language with readable layout"
-  default_prompt: "Use $ez2r to translate the supplied document into my explicitly requested language, otherwise the language of my request, preserving readable structure and naming both files from the original title."
+  default_prompt: "Use $ez2r to translate the supplied document into my explicitly requested language, otherwise the language of my request, preserving readable structure and using the original title and a language label for the translated filename. Keep the source filename for Zotero attachments and whenever renaming could affect access or app links."

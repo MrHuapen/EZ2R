@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Plan title-based source/translation filenames without modifying any files.
 
-The caller must supply the verified title and target-language version label.
-This helper does not identify a language, translate, or authorize overwrites.
+Supply the verified title and the target-language version label separately.
+Use --keep-source-name for attachments and other sources that must keep their path.
 """
 import argparse
 import hashlib
@@ -53,7 +53,8 @@ def conflict(destination, source=None):
     return 'existing_file_requires_review'
 
 
-def plan(source, title, version_label, output_extension=None, output_dir=None, platform=None):
+def plan(source, title, version_label, output_extension=None, output_dir=None, platform=None,
+         *, keep_source_name=False):
     source = Path(source).resolve()
     if not source.is_file():
         raise ValueError('The supplied source file does not exist.')
@@ -62,15 +63,11 @@ def plan(source, title, version_label, output_extension=None, output_dir=None, p
         raise ValueError('Platform must be windows or posix.')
     base, label = safe_component(title), safe_component(version_label)
     marker = f'（{label}）'
-    if base.endswith(marker):
-        base = base[:-len(marker)].rstrip()
-        if not base:
-            raise ValueError('The supplied title contains only a version marker.')
     suffix = source.suffix
     extension = output_extension if output_extension is not None else suffix
     if extension and not re.fullmatch(r'\.[A-Za-z0-9]+', extension):
         raise ValueError('Output extension must be a simple extension such as .pdf or .docx.')
-    source_name = base + suffix
+    source_name = source.name if keep_source_name else base + suffix
     target_name = base + marker + extension
     validate_length(source_name, platform)
     validate_length(target_name, platform)
@@ -98,11 +95,14 @@ def main():
     parser.add_argument('--version-label', required=True, help='Natural version label in the selected target language')
     parser.add_argument('--output-extension', help='Preserve the source extension by default')
     parser.add_argument('--output-dir')
+    parser.add_argument('--keep-source-name', action='store_true',
+                        help='Keep the current source filename and path in the plan')
     parser.add_argument('--platform', choices=['windows', 'posix'])
     args = parser.parse_args()
     try:
         result = plan(args.source, args.title, args.version_label,
-                      args.output_extension, args.output_dir, args.platform)
+                      args.output_extension, args.output_dir, args.platform,
+                      keep_source_name=args.keep_source_name)
     except (ValueError, OSError) as exc:
         parser.error(str(exc))
     print(json.dumps(result, ensure_ascii=True, indent=2))
