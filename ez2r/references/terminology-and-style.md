@@ -30,9 +30,12 @@ Use neutral `source_term` / `target_term` fields, not a target-specific field su
 5. Preserve author names, formal organization/venue names, DOI/URL strings, grant numbers, identifiers, years and page ranges. Reference titles can be translated for reading, but the reference identity must remain checkable. Preserve each entry's actual source emphasis instead of assuming every venue is italic.
 6. Retaining names is not permission to leave ordinary source-language prose untranslated. Code identifiers and executable prompt examples may need separate handling; follow the document's protected regions and the user's scope.
 
-## Author grades and affiliations
+## Author names, affiliations, and grades
 
-Keep formal society membership grades in their original form, order and emphasis, e.g. `Graduate Student Member, IEEE`, `Member, IEEE`, `Senior Member, IEEE`, `Fellow, IEEE`. Do not expand IEEE in these labels. Check both the byline and biographies. Affiliations, education and research-interest prose remain in scope for translation. Do not add italics to an author's name simply because the grade is italic.
+- Copy every author name verbatim, including its original script, spelling, diacritics, initials, and name order. Preserve the byline order and each superscript or footnote linking an author to an affiliation.
+- Copy each structured author affiliation as written in the source, including department, laboratory, school, university, company, and any address on the affiliation line. Keep source-language names verbatim even when a conventional translation exists. Use the source’s supplied wording for bilingual or multilingual affiliations. Preserve email addresses and identifiers.
+- In author biographies and correspondence notes, translate the surrounding narrative and labels and copy personal and institutional names verbatim. Preserve society membership grades such as `Graduate Student Member, IEEE`, `Member, IEEE`, `Senior Member, IEEE`, and `Fellow, IEEE` in their original wording, order, and emphasis. Do not expand IEEE inside these labels. Match the emphasis of each field independently.
+- Verify these fields against the source in the title block, affiliation footnotes, and author information at the end of the paper. For example, copy `New York University Tandon School of Engineering` verbatim in a Chinese translation.
 
 ## Style mapping
 
