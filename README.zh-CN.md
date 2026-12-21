@@ -5,7 +5,7 @@
 <p align="center">
   <a href="ez2r/SKILL.md"><img alt="Codex Skill" src="https://img.shields.io/badge/Codex-Skill-103f39?style=flat-square"></a>
   <img alt="Multilingual" src="https://img.shields.io/badge/EZ2R-Multilingual-39735c?style=flat-square">
-  <a href="LICENSE"><img alt="MIT" src="https://img.shields.io/badge/License-MIT-f8ae76?style=flat-square"></a>
+  <a href="LICENSE"><img alt="MITNC-1.0" src="https://img.shields.io/badge/License-MITNC--1.0-red?style=flat-square"></a>
 </p>
 
 ## 拿一篇论文试试
@@ -46,4 +46,4 @@ EZ2R 会把实际输出文件与原文、按阅读顺序编排的翻译计划逐
 
 ## 许可证
 
-EZ2R 原创技能、脚本及配套文档采用 [MIT 许可证](LICENSE)。示例论文及其内容适用各自的授权条款。
+EZ2R 原创技能、脚本及配套文档采用 [MIT + NO CLAUDE 许可证（MITNC-1.0）](LICENSE)。第 2 条将 Anthropic 及其他被列明的主体排除在授权范围之外，涉及模型训练、评测、蒸馏等用途。根据第 2(c) 条，独立用户仍可为自身目的选择使用的工具。示例论文及其内容适用各自的授权条款。

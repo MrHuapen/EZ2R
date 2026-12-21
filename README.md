@@ -5,7 +5,7 @@
 <p align="center">
   <a href="ez2r/SKILL.md"><img alt="Codex Skill" src="https://img.shields.io/badge/Codex-Skill-103f39?style=flat-square"></a>
   <img alt="Multilingual" src="https://img.shields.io/badge/EZ2R-Multilingual-39735c?style=flat-square">
-  <a href="LICENSE"><img alt="MIT" src="https://img.shields.io/badge/License-MIT-f8ae76?style=flat-square"></a>
+  <a href="LICENSE"><img alt="MITNC-1.0" src="https://img.shields.io/badge/License-MITNC--1.0-red?style=flat-square"></a>
 </p>
 
 ## Try it with a paper
@@ -46,4 +46,4 @@ EZ2R compares the saved file with an ordered translation plan and the original. 
 
 ## License
 
-The original EZ2R skill, scripts, and accompanying documentation are available under the [MIT License](LICENSE). The example paper and its content remain subject to their own terms.
+The original EZ2R skill, scripts and documentation are available under the [MIT + NO CLAUDE License (MITNC-1.0)](LICENSE). Section 2 excludes Anthropic and other defined parties from the license grant, including for model training, evaluation and distillation. Independent users may choose their own tools for their own purposes under Section 2(c). The example paper and its content remain subject to their own terms.

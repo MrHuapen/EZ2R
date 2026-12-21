@@ -5,7 +5,7 @@
 <p align="center">
   <a href="ez2r/SKILL.md"><img alt="Codex Skill" src="https://img.shields.io/badge/Codex-Skill-103f39?style=flat-square"></a>
   <img alt="Multilingual" src="https://img.shields.io/badge/EZ2R-Multilingual-39735c?style=flat-square">
-  <a href="LICENSE"><img alt="MIT" src="https://img.shields.io/badge/License-MIT-f8ae76?style=flat-square"></a>
+  <a href="LICENSE"><img alt="MITNC-1.0" src="https://img.shields.io/badge/License-MITNC--1.0-red?style=flat-square"></a>
 </p>
 
 ## Essayez avec un article
@@ -46,4 +46,4 @@ EZ2R compare le document enregistré avec l’original et le plan de traduction.
 
 ## Licence
 
-La compétence EZ2R, ses scripts et sa documentation d’origine sont distribués sous [licence MIT](LICENSE). L’article présenté en exemple et son contenu restent soumis à leurs propres conditions d’utilisation.
+La compétence EZ2R, ses scripts et sa documentation d’origine sont distribués sous la [licence MIT + NO CLAUDE (MITNC-1.0)](LICENSE). La section 2 exclut Anthropic et les autres parties qui y sont définies du bénéfice de la licence, y compris pour l’entraînement, l’évaluation et la distillation de modèles. Selon la section 2(c), les utilisateurs indépendants peuvent choisir leurs outils pour leurs propres besoins. L’article présenté en exemple et son contenu restent soumis à leurs propres conditions d’utilisation.

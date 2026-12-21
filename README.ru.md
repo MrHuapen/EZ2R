@@ -5,7 +5,7 @@
 <p align="center">
   <a href="ez2r/SKILL.md"><img alt="Codex Skill" src="https://img.shields.io/badge/Codex-Skill-103f39?style=flat-square"></a>
   <img alt="Multilingual" src="https://img.shields.io/badge/EZ2R-Multilingual-39735c?style=flat-square">
-  <a href="LICENSE"><img alt="MIT" src="https://img.shields.io/badge/License-MIT-f8ae76?style=flat-square"></a>
+  <a href="LICENSE"><img alt="MITNC-1.0" src="https://img.shields.io/badge/License-MITNC--1.0-red?style=flat-square"></a>
 </p>
 
 ## Попробуйте на одной статье
@@ -46,4 +46,4 @@ EZ2R сверяет сохранённый файл с оригиналом и �
 
 ## Лицензия
 
-На оригинальные материалы EZ2R — инструкции, скрипты и документацию — распространяется [лицензия MIT](LICENSE). Условия использования статьи-примера и её содержания определяются отдельно.
+На оригинальные инструкции, скрипты и документацию EZ2R распространяется [лицензия MIT + NO CLAUDE (MITNC-1.0)](LICENSE). Раздел 2 исключает Anthropic и других указанных в нём лиц из числа получателей лицензии, в том числе для обучения, оценки и дистилляции моделей. Согласно разделу 2(c), независимые пользователи могут выбирать инструменты для собственных целей. Условия использования статьи-примера и её содержания определяются отдельно.
