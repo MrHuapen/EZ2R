@@ -38,15 +38,21 @@ Read [language selection, formats and examples](references/language-and-formats.
 
 ## Workflow
 
+**Mandatory for every translation and revision.** Plan the checks below before translating. Complete step 5 separately for every output before delivery. A failed or unverified applicable item blocks acceptance.
+
 ### 1. Inspect and establish a working record
 
 Open the specified file. Determine source language(s), target language/variant, file type, output format, source title, output path, whether the source name must be kept, and layout constraints. Do not ask again when these follow from the request. Use current accepted files and terminology when revising.
 
+Read [the executable acceptance protocol](references/acceptance.md) now. Build a private plan.json with a complete ordered anchor map and term inventory. Capture the actual source, not guesses based on an earlier paper. Include user constraints, protected names, translated title, exact filename, math and unchanged region pairs where applicable. Update target text and positions from generation records before inspecting the saved candidate. Never use the output itself to invent expected text.
+
 Extract logical paragraphs, headings, tables, notes, references, formulas and protected figure regions. Record stable anchors, reading order and source emphasis. For scans use OCR for the appropriate script and compare it with the page image; do not OCR ordinary selectable text unnecessarily. Keep incomplete extraction visible as an unresolved issue.
+
+Inventory inline math and display math separately, including isolated variables in prose, captions, tables, footnotes and nomenclature. Anchor each occurrence and capture its glyphs, actual math faces, case, superscript/subscript structure and baseline relative to surrounding text. Protect these runs before prose translation. Preserve the source distinctions between italic variables, upright labels/operators/units, and bold vectors/matrices. Never apply a blanket italic style or use the paragraph font for all math. Prefer reusing native math objects or source vector glyphs.
 
 ### 2. Translate coherent content
 
-Read [terminology and style](references/terminology-and-style.md). Maintain a source/target glossary and first-use acronym record. Translate whole semantic paragraphs with their qualifiers, references, numbers and relationships intact. Restore cross-line, cross-column and cross-page continuity before translation. Resolve ambiguous terms from definitions, formulas and context; do not silently fix contradictions in the source.
+Read [terminology and style](references/terminology-and-style.md). Maintain a source/target glossary and first-use acronym record. Check the abstract before the glossary and main text when it comes first. For each technical abbreviation record the verified full expansion and target term in the plan. Later expansions cannot repair a missing first definition. Classify ambiguous abbreviations, units, proper names, grades and references individually. Translate whole semantic paragraphs with their qualifiers, references, numbers and relationships intact. Restore cross-line, cross-column and cross-page continuity before translation. Resolve ambiguous terms from definitions, formulas and context; do not silently fix contradictions in the source.
 
 ### 3. Build a readable file
 
@@ -70,6 +76,20 @@ Before delivery, record the actual body font/size and line spacing, the rendered
 
 For editable formats also verify their structure and functions: document styles and links, slide text boxes and notes, spreadsheet formulas and cell references, or markup links and code blocks. Automated checks cannot certify translation meaning or visual readability. Check both the changed region and adjacent content after local repairs; a repaired `N-1` must not erase the table rule above it.
 
-### 5. Deliver
+### 5. Required item-by-item acceptance and repair loop
+
+1. Reopen the exact saved candidate. Run the applicable format checks in steps 3 and 4. For each source/candidate pair create a fresh review record in the work directory. Keep an existing accepted copy safe until the candidate passes.
+
+~~~text
+python <skill>/scripts/acceptance.py init <source> <candidate> <work/review-v1.json> --plan <work/plan.json>
+python <skill>/scripts/acceptance.py check <source> <candidate> <work/review-v1.json> --plan <work/plan.json>
+~~~
+
+2. Run every applicable automated check. Resolve automatic.blocking by correction and rerun, never by marking a pass. Inspect each automatic.review finding, including inferred abbreviations, reading order, omissions, repeated prose, math style, collisions, geometry, links and native object differences. Between init and check, review **every** generated requirement against the user instructions, this file and applicable reference rules. Break out additional requirements individually under specific. Enter status pass with concrete evidence (source and output anchors, observed results, measurements or paths to reviewed comparisons), fail with defects and locations, or na only with a verified reason for inapplicability. No bulk approval, default passes, empty evidence or skipped warnings. Inspect every rendered page or equivalent section. If a tool fails, diagnose and retry with a supported environment. Use an equivalent verified checker for unsupported inputs. Report any remaining gaps explicitly. Never substitute a written pass for an available automated check.
+3. Reconcile inline and displayed math separately, occurrence by occurrence. Compare actual output fonts and glyph positions with the source for every run, including nested and simultaneous indices, accents, primes, operators and equation references. For unchanged regions a verified rendered comparison can cover multiple objects. For reflowed or uncertain runs inspect paired enlarged crops. Check inline symbols against their displayed definitions, preserving any original differences. Verify no lost, duplicated or exposed placeholders. Font counts, equation numbers and a PDF automated pass alone cannot establish correctness. Resolve each italic-count warning with location-specific evidence.
+4. For any failure or uncertainty, locate the cause, correct translation or generation, save a new candidate and repeat steps 4 and 5 with a new record. Recheck affected pages, neighbors and all occurrences sharing the faulty rule. Reuse evidence only after verifying unchanged inputs and outputs for those regions. Repeat until every applicable requirement passes and the record check succeeds. Never mark an unresolved issue inapplicable. If a genuine blocker prevents correction, report exact locations and impact, retain the last accepted file and do not claim completion.
+5. A successful check verifies the measured conditions and evidence coverage. Independently verify the evidence and review the rendering. Stage with the final basename. After publication rerun check with the same arguments and add --published <destination>. Verify the directory and reopen the delivered file. Any content change invalidates approval. Keep review records internal unless requested.
+
+### 6. Deliver
 
 Return the verified file in a concise reply in the user's conversation language; the document target can differ when explicitly requested. State the target variant where useful and link the actual output. Identify only real unresolved limitations with their locations. Retain paragraph/glossary/style/path records for revisions; do not force extra reports or readers on the user.

@@ -40,6 +40,10 @@ For PDFs, EZ2R aims to preserve page size and count and checks the rendered page
 
 [Skill instructions](ez2r/SKILL.md) · [Format guide](ez2r/references/language-and-formats.md)
 
+## Translation checks
+
+EZ2R compares the saved file with an ordered translation plan and the original. It checks first-use expansions, missing text, equation styles, protected regions, layout and selected Office objects. A fresh comparison runs before delivery. Meaning and visual quality still require review. See the [acceptance protocol](ez2r/references/acceptance.md) for commands and limits.
+
 ## License
 
 The original EZ2R skill, scripts, and accompanying documentation are available under the [MIT License](LICENSE). The example paper and its content remain subject to their own terms.

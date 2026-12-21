@@ -40,6 +40,10 @@ Pour les PDF, EZ2R vise à conserver les dimensions et le nombre de pages, puis 
 
 [Instructions de la compétence](ez2r/SKILL.md) · [Guide des formats](ez2r/references/language-and-formats.md)
 
+## Vérification des traductions
+
+EZ2R compare le document enregistré avec l’original et le plan de traduction. Les contrôles portent sur les sigles, les omissions, les formules, la mise en page et certains objets Office. Le sens et le rendu visuel nécessitent une relecture. Voir le [protocole de vérification](ez2r/references/acceptance.md).
+
 ## Licence
 
 La compétence EZ2R, ses scripts et sa documentation d’origine sont distribués sous [licence MIT](LICENSE). L’article présenté en exemple et son contenu restent soumis à leurs propres conditions d’utilisation.
